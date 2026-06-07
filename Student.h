@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+const int MAX_BORROW_BOOKS = 3;
 class Student
 {
     private:
@@ -24,5 +25,19 @@ class Student
         std::cout<<"\nBranch of student is:"<<branch;
         std::cout<<"\nThe number of books the student has borrowed is:"<<borrowed_Books_count;
     }
-
+    const bool canBorrow() const
+    {
+        if(borrowed_Books_count < MAX_BORROW_BOOKS)
+        return true;
+        else
+        return false;
+    }
+    void borrowed()
+    {
+        borrowed_Books_count++;
+    }
+    void returned()
+    {
+        borrowed_Books_count--;             //have to make changes here to improve the system
+    }
 };

@@ -27,4 +27,19 @@ class Book
         else
         std::cout<<"This book is available for borrowing";
     }
+    const bool checkAvailibility() const
+    {
+        if(availavility_status)
+        return true;
+        else
+        return false;
+    }
+    void borrowed()
+    {
+        availavility_status = false;
+    }
+    void returned()
+    {
+        availavility_status = true;
+    }
 };
