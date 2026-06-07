@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 const int MAX_BORROW_BOOKS = 3;
 class Student
 {
@@ -8,8 +9,9 @@ class Student
     std::string id;
     std::string branch;
     int borrowed_Books_count;
+    std::vector<std::string> borrowed_books_ISBN;
     public:
-    Student(std::string& n, std::string& i, std::string& b):
+    Student(const std::string& n,const  std::string& i,const std::string& b):
     name(n),id(i),branch(b),borrowed_Books_count(0)
     {
         
@@ -18,7 +20,7 @@ class Student
     {
         return name;
     }
-    const void displayDetails() const
+    void displayDetails() const
     {
         std::cout<<"Name of the student is:"<<name;
         std::cout<<"\nId of student is:"<<id;
@@ -32,12 +34,23 @@ class Student
         else
         return false;
     }
-    void borrowed()
+    void borrowed(const std::string& book_name_ISBN)
     {
         borrowed_Books_count++;
+        borrowed_books_ISBN.push_back(book_name_ISBN);
     }
-    void returned()
+    void returned(const std::string& book_name_ISBN)
     {
-        borrowed_Books_count--;             //have to make changes here to improve the system
+        for(int i=0;i<borrowed_books_ISBN.size();i++)
+        {
+            if(borrowed_books_ISBN[i]==book_name_ISBN)
+            {
+                borrowed_Books_count--;
+                std::cout<<"you have returned the book\n";
+                borrowed_books_ISBN.erase(borrowed_books_ISBN.begin() + i);
+                return;
+            }
+        }
+        std::cout<<"You did not borrow this book\n";
     }
 };

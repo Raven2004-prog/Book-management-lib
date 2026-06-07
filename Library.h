@@ -1,6 +1,7 @@
+#pragma once
 #include <iostream>
-#include <Book.h>
-#include<Student.h>
+#include "Book.h"
+#include"Student.h"
 #include<vector>
 class Library
 {
@@ -17,12 +18,12 @@ class Library
     {
         students.push_back(student);
     }
-    void displayBook(const std::string& book_name) const
+    void displayBook(const std::string& book_ISBN) const
     {
         long long n = books.size();
         for(long long i = 0;i<n;i++)
         {
-            if(books[i].displayName()==book_name)
+            if(books[i].displayISBN()==book_ISBN)
             {
                 books[i].displayDetails();
             }
@@ -39,14 +40,14 @@ class Library
             }
         }
     }
-    const bool canborrowBook(std::string& student_name, std::string& book_name) const
+    const bool canborrowBook(std::string& student_name, std::string& book_ISBN) const
     {
         bool is_Student = false;
         bool have_book = false;
         long long n = books.size();
         for(long long i = 0;i<n;i++)
         {
-            if(books[i].displayName()==book_name && books[i].checkAvailibility())
+            if(books[i].displayISBN()==book_ISBN && books[i].checkAvailibility())
             {
                 have_book = true;
             }
@@ -75,9 +76,9 @@ class Library
         }
         return false;
     }
-    void borrowBook(std::string& student_name, std::string& book_name)
+    void borrowBook(std::string& student_name, std::string& book_ISBN)
     {
-        bool can_Borrow = this->canborrowBook(student_name,book_name);
+        bool can_Borrow = this->canborrowBook(student_name,book_ISBN);
         if(!can_Borrow)
         return;
         long long n = students.size();
@@ -85,37 +86,36 @@ class Library
         {
             if(students[i].displayName()==student_name)
             {
-                students[i].borrowed();
+                students[i].borrowed(book_ISBN);
             }
         }
         long long n1 = books.size();
         for(long long i = 0;i<n1;i++)
         {
-            if(books[i].displayName()==book_name)
+            if(books[i].displayISBN()==book_ISBN)
             {
-                books[i].borrowed();
+                books[i].borrowed();            //have to change this logic
             }
         }
         std::cout<<"You have borrowed the book\n";
     }
-    void returnBook(std::string& student_name, std::string& book_name)
+    void returnBook(std::string& student_name, std::string& book_ISBN)
     {
         long long n = students.size();
         for(long long i = 0;i<n;i++)
         {
             if(students[i].displayName()==student_name)
             {
-                students[i].returned();
+                students[i].returned(book_ISBN);
             }
         }
         long long n1 = books.size();
         for(long long i = 0;i<n1;i++)
         {
-            if(books[i].displayName()==book_name)
+            if(books[i].displayISBN()==book_ISBN)
             {
                 books[i].returned();
             }
         }
-        std::cout<<"You have returned the book\n";
     }
 };
